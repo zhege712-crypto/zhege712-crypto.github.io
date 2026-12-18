@@ -196,3 +196,17 @@ footer{
   text-align:center; color:var(--steel); font-family:var(--font-mono);
   font-size:0.85rem; padding:40px 0;
 }
+
+/* ---- Sacred geometry layer: shared responsive control placement ----
+   Every page now carries the fourth (background motion) button. On
+   narrow desktops the side rail is dropped before it can collide with
+   the 1100px text grid; on very narrow or short desktops the theme
+   capsule becomes a horizontal bar under the header, clear of the rail
+   and the page copy. Admin.html keeps its own inline layout. */
+@media (min-width:1181px) and (max-width:1439px){
+  .side-nav{ display:none; }
+}
+@media (min-width:1181px) and (max-width:1220px), (min-width:1440px) and (max-height:760px){
+  .side-theme{ left:24px; top:70px; bottom:auto; flex-direction:row; align-items:center; gap:6px; padding:4px 8px; }
+  .side-theme .line{ width:1px; height:20px; }
+}

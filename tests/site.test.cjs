@@ -82,3 +82,34 @@ test('album deletion stops if migrating its content fails', async () => {
   assert.equal(statuses.at(-1).type,'err');
   assert.match(statuses.at(-1).message,/尚未删除/);
 });
+
+test('sacred geometry background is site-wide, self-contained and motion-safe', () => {
+  const script = read('sacred-background.js');
+  assert.match(read('sacred-background.css'), /\.sacred-bg\{/);
+  for (const page of ['index.html', 'work.html', 'video.html', 'writing.html', 'about.html', 'platform.html', 'memo.html', 'admin.html']) {
+    const html = read(page);
+    assert.match(html, /<canvas[^>]*id="sacred-bg"[^>]*aria-hidden="true"/, page);
+    assert.match(html, /<link[^>]*href="sacred-background\.css"/, page);
+    assert.match(html, /<script src="sacred-background\.js"><\/script>/, page);
+  }
+  assert.doesNotMatch(script, /https?:\/\//, 'background must not request remote resources');
+  assert.match(script, /prefers-reduced-motion: reduce/);
+  assert.match(script, /home_sacred_motion/);
+  assert.match(script, /document\.addEventListener\('visibilitychange'/);
+  assert.match(script, /sacred-motion-btn/);
+});
+
+test('sacred geometry palette is strictly achromatic', () => {
+  const script = read('sacred-background.js');
+  const start = script.indexOf('var PALETTES = {');
+  const end = script.indexOf('var savedPref', start);
+  assert.ok(start > -1 && end > start, 'palette block found');
+  const block = script.slice(start, end);
+  const triples = [...block.matchAll(/\[(\d+),\s*(\d+),\s*(\d+)\]/g)];
+  assert.ok(triples.length >= 40, 'palette colours found');
+  for (const match of triples) {
+    const [r, g, b] = match.slice(1).map(Number);
+    assert.equal(r, g, 'red and green channels differ: ' + match[0]);
+    assert.equal(g, b, 'green and blue channels differ: ' + match[0]);
+  }
+});

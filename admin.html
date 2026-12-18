@@ -6,6 +6,7 @@
 <title>发布后台（私人使用）</title>
 <meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sacred-background.css">
 <style>
 :root{
   --ink:#1c1c1b; --charcoal:#373735; --steel:#74736f; --fog:#b9b7b0;
@@ -169,6 +170,11 @@ button:disabled{ background:var(--fog); cursor:not-allowed; }
   width:2px; height:10px; background:var(--fog); border-radius:1px;
   transition: background 0.3s ease;
 }
+/* 四个控制（三主题 + 背景动效）横排放在左下角，避免加高后压住后台侧栏。 */
+.side-theme{
+  left:24px; bottom:20px; flex-direction:row; align-items:center; gap:6px; padding:6px 8px;
+}
+.side-theme .line{ width:1px; height:20px; }
 @media (max-width:1180px){ .side-theme{ display:none; } }
 
 /* ===== 密码门遮罩 ===== */
@@ -304,6 +310,8 @@ button:disabled{ background:var(--fog); cursor:not-allowed; }
 </style>
 </head>
 <body>
+
+<canvas class="sacred-bg" id="sacred-bg" aria-hidden="true"></canvas>
 
 <!-- ====== 密码门 ====== -->
 <div id="password-overlay">
@@ -2573,5 +2581,6 @@ document.getElementById('refresh-lens-btn').addEventListener('click', loadLensMa
 
 </script>
 
+<script src="sacred-background.js"></script>
 </body>
 </html>
