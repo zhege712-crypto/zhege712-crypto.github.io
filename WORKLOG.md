@@ -250,7 +250,7 @@
 - 按反馈“所有页面都是这个背景”：抽取共享 `sacred-background.css`，在全部 8 个 HTML 页面（首页、作品、视频、文章、关于、Platform、memo、后台）加入 Canvas 与 `sacred-background.js`；首页内联背景样式移除，公开页面共享的侧栏/主题胶囊响应式规则移入 `theme.css`。
 - 其他页面适配：后台保留自己的主题脚本与表单样式，将四按钮主题/动效胶囊横排左下，避开后台侧栏；旧 memo 页修复 420px 图片在 390px 手机上的横向溢出（`max-width:min(100%,420px)`，该问题在线上基线同样存在）；memo 无音乐脚本，也能正常显示背景与动效按钮。
 - 验证：`node --test tests/*.test.cjs` 6 项通过（结构测试改为全站注入、调色板仍严格无彩色）；首页深检 58/58 通过；全站巡检 70/70 通过（7 个公开页 + 后台；桌面/暗色/手机/短屏；动画、暂停/恢复、主题切换、无横向溢出、无未捕获异常）；另行人工查看全部页面截图及后台登录后画面。Impeccable 机械检测仍仅提示原有的 Fraunces 字体与 `padding-left` 过渡。
-- 部署：已提交到 `main` 并推送到 GitHub，线上复验见下方记录。
+- 部署与线上复验：提交 `b8d9f7a` 已推送至 `origin/main`，GitHub Pages 已发布。线上 `index.html`、`work.html`、`video.html`、`writing.html`、`about.html`、`platform.html`、`memo.html`、`admin.html` 全部返回 200，均包含 `sacred-bg`、`sacred-background.css`、`sacred-background.js`；线上 JS/CSS 与本地文件 SHA-256 一致；用 Chrome 逐页打开线上首页、7 个公开页及后台（登录后）确认背景、动效按钮与主题切换生效，无未捕获异常。
 
 ## 2026-12-18 · 背景去掉叶片设计
 
