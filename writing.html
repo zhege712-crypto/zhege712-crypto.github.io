@@ -162,7 +162,9 @@
         listEl.innerHTML = '<div class="empty-state">暂时还没有文章，敬请期待。</div>';
         return;
       }
-      writings = writings.slice().sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
+      writings = writings.slice().sort(function(a,b){
+        return String(b.date || '').localeCompare(String(a.date || ''));
+      });
       listEl.innerHTML = writings.map(rowHtml).join('');
     })
     .catch(function(){

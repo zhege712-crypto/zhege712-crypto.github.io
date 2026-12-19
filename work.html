@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="lens-viewer.css">
 <style>
 /* ---- 照片：网格 ⇄ 展墙 scrub 视图 ---- */
 .ph-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
@@ -165,6 +166,14 @@
 </style>
 </head>
 <body>
+<!-- Lens exhibit extension.
+THESIS: Explore the existing Blender lens by opening its image.
+OWN-WORLD: Existing paper/ink tokens, three themes and restrained native controls.
+STORY: Rotate the lens, separate its covers and circuitry, then reassemble it.
+FIRST VIEWPORT: A wide image entry in the lens gallery; fullscreen model with bottom controls on activation.
+FORM: Extension of the existing gallery and native dialog.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
 <header>
   <div class="wrap">
     <a class="logo" href="index.html">伞 umbrella</a>
@@ -448,6 +457,7 @@
         msg.textContent = '图片加载失败';
         it.appendChild(msg);
       };
+      if(img.complete && img.naturalWidth > 0){ img.classList.add('loaded'); }
     });
     stage.insertAdjacentHTML('beforeend', cats.map(function(c){
       return '<div class="cat-head">' + esc(c) + '</div>';
@@ -495,7 +505,7 @@
   var titleEl = caption.querySelector('.cap-title');
   var metaEl = caption.querySelector('.cap-meta');
 
-  var list = [], current = 0, cache = {};
+  var list = [], current = 0, cache = {}, loadSeq = 0;
 
   function preload(i){
     if(!list.length) return;
@@ -508,6 +518,7 @@
   function render(index){
     if(!list.length) return;
     current = (index + list.length) % list.length;
+    var seq = ++loadSeq;
     var p = list[current];
     countEl.textContent = (current + 1) + ' / ' + list.length;
     titleEl.textContent = p.title || '';
@@ -517,11 +528,13 @@
     img.classList.add('swap');
     var proxy = new Image();
     proxy.onload = function(){
+      if(seq !== loadSeq) return;
       img.src = p.image;
       img.alt = p.title || '';
       img.classList.remove('swap');
     };
     proxy.onerror = function(){
+      if(seq !== loadSeq) return;
       img.classList.remove('swap');
       metaEl.textContent = (metaEl.textContent ? metaEl.textContent + ' · ' : '') + '图片加载失败';
     };

@@ -1,5 +1,19 @@
 [
   {
+    "id": "ef70200f28l",
+    "name": "EF 70-200mm f/2.8L USM",
+    "make": "Canon",
+    "focal": "70-200mm",
+    "aperture": "f/2.8",
+    "type": "zoom",
+    "elements": 18,
+    "groups": 15,
+    "blades": 8,
+    "photo": "lenses/ef70200-v2/poster.webp",
+    "model": "lenses/ef70200-v2/lens.glb",
+    "preview": "lenses/ef70200-v2/animation.mp4"
+  },
+  {
     "id": "rf24105stm",
     "name": "RF 24-105mm f/4-7.1 IS STM",
     "make": "Canon",

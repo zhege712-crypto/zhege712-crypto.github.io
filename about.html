@@ -210,7 +210,7 @@
       <div class="about-avatar">伞</div>
       <h2>水告示阳</h2>
       <p>来自中国，爱好摄影，哲学等。<br>
-      hello！欢迎来到我的网页！希望你能够在这里找点一点有意思的。</p>
+      hello！欢迎来到我的网页！希望你能够在这里找到一点有意思的。</p>
       <p style="margin-top:20px; font-size:0.92rem; color:var(--steel);">
         “是谁来自山河湖海，却囿于昼夜/厨房与爱。”<br>
       </p>
@@ -233,12 +233,11 @@
           <span class="c-label">Bilibili</span>
           <span class="c-value">    水告示阳</span>
         </a>
-        <a href="https://steamcommunity.com/profiles/1907515243" target="_blank" rel="noopener noreferrer">
+        <a href="https://steamcommunity.com/profiles/76561199867780971" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M6 11v4M4 13h4M16 11h.01M19 13h.01"/></svg>
           <span class="c-label">Steam</span>
           <span class="c-value">  1907515243</span>
         </a>
-      </div>
       </div>
     </div>
   </div>
@@ -272,26 +271,6 @@ function safeLink(value){
   }catch(err){ return '#'; }
 }
 
-// 文件夹左边缘与标题 "the end" 的 t 对齐（精确测量字体位置）
-(function(){
-  var h1 = document.querySelector('.page-head h1');
-  var folder = document.querySelector('.folder');
-  if(!h1 || !folder) return;
-  function align(){
-    try{
-      var node = h1.firstChild;
-      if(!node || node.nodeType !== 3) return;
-      var range = document.createRange();
-      range.setStart(node, 0);
-      range.setEnd(node, 1);
-      var r = range.getBoundingClientRect();
-      folder.style.marginLeft = r.left + 'px';
-    }catch(err){}
-  }
-  align();
-  window.addEventListener('resize', align);
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(align); }
-})();
 // 文件夹抽拉
 (function(){
   document.querySelectorAll('.folder-tab').forEach(function(tab){

@@ -322,6 +322,11 @@ function safeLink(value){
   }
   function newest(a, b){ return String(b.date || '').localeCompare(String(a.date || '')); }
   function safeStyle(v){ return String(v == null ? '' : v).replace(/["']/g, ''); }
+  function safeCssUrl(v){
+    var url = safeLink(v);
+    if(!url || url === '#') return '';
+    return esc(url.replace(/['"()\\]/g, function(ch){ return '%' + ch.charCodeAt(0).toString(16).toUpperCase(); }));
+  }
   function isDraft(m){ return m && m.draft === true; }
   function qMatch(m, q){
     if(!q) return true;
@@ -425,20 +430,22 @@ function safeLink(value){
       var hasBg = false;
       var hasTint = false;
       var bgHTML = '';
-      if(a.cardBg && a.bgStyle){
-        bgHTML = '<div class="ac-bg" style="background-image:url(\'' + a.cardBg + '\')"></div>' +
+      var cardBgUrl = a.cardBg ? safeCssUrl(a.cardBg) : '';
+      var bgUrl = a.bg ? safeCssUrl(a.bg) : '';
+      if(cardBgUrl && a.bgStyle){
+        bgHTML = '<div class="ac-bg" style="background-image:url(\'' + cardBgUrl + '\')"></div>' +
                  '<div class="ac-tint" style="background:' + safeStyle(a.bgStyle) + '"></div>' +
                  '<div class="ac-overlay"></div>';
         hasBg = true;
         hasTint = true;
-      } else if(a.cardBg){
-        bgHTML = '<div class="ac-bg" style="background-image:url(\'' + a.cardBg + '\')"></div><div class="ac-overlay"></div>';
+      } else if(cardBgUrl){
+        bgHTML = '<div class="ac-bg" style="background-image:url(\'' + cardBgUrl + '\')"></div><div class="ac-overlay"></div>';
         hasBg = true;
       } else if(a.bgStyle){
         bgHTML = '<div class="ac-bg" style="background:' + safeStyle(a.bgStyle) + '"></div><div class="ac-overlay"></div>';
         hasBg = true;
-      } else if(a.bg){
-        bgHTML = '<div class="ac-bg" style="background-image:url(\'' + a.bg + '\')"></div><div class="ac-overlay"></div>';
+      } else if(bgUrl){
+        bgHTML = '<div class="ac-bg" style="background-image:url(\'' + bgUrl + '\')"></div><div class="ac-overlay"></div>';
         hasBg = true;
       }
       html += '<a class="album-card' + (hasBg ? ' has-bg' : '') + (hasTint ? ' has-tint' : '') + '" href="platform.html?album=' + encodeURIComponent(a.id) + '">' +
@@ -492,7 +499,7 @@ function safeLink(value){
     var name = unfiled ? '未归类' : album.name;
     var desc = unfiled ? '尚未归入任何档案的内容' : (album.desc || '');
     var bgStyle = (!unfiled && album.bgStyle) ? safeStyle(album.bgStyle) : '';
-    var bgImg = (!unfiled && album.bg) ? album.bg : '';
+    var bgImg = (!unfiled && album.bg) ? safeCssUrl(album.bg) : '';
     var layout = (!unfiled && album.layout === 'grid') ? 'grid' : 'timeline';
     var accent = (!unfiled && album.accent) ? safeStyle(album.accent) : '';
     var albumMusic = (!unfiled && album.music) ? album.music : '';

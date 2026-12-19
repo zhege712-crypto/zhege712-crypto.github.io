@@ -18,7 +18,7 @@
       return v ? JSON.parse(v) : fallback;
     }catch(err){ return fallback; }
   }
-  function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+  function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(err){} }
   function today(){
     var d = new Date();
     var m = String(d.getMonth() + 1); var day = String(d.getDate());

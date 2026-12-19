@@ -109,7 +109,7 @@
   style.textContent=CSS;
   document.head.appendChild(style);
 
-  var opener=null,previousOverflow='';
+  var opener=null,previousOverflow='',cancelViewer=null;
   function overlay(){
     var dialog=document.getElementById('lens-overlay');
     if(dialog) return dialog;
@@ -118,7 +118,11 @@
     dialog.className='lens-overlay';
     dialog.setAttribute('aria-label','镜片结构图');
     document.body.appendChild(dialog);
+    dialog.addEventListener('keydown',function(event){
+      if(event.key==='Escape'){event.preventDefault();dialog.close();}
+    });
     dialog.addEventListener('close',function(){
+      if(cancelViewer){cancelViewer();cancelViewer=null;}
       document.body.style.overflow=previousOverflow;
       if(opener && opener.isConnected) opener.focus({preventScroll:true});
     });
@@ -128,6 +132,9 @@
     var dialog=overlay();
     opener=button;
     previousOverflow=document.body.style.overflow;
+    if(lens.model){openModel(lens,dialog);return;}
+    dialog.classList.remove('lens-overlay--model');
+    dialog.setAttribute('aria-label',(lens.name||'镜头')+'的镜片结构图');
     var media=lens.photo
       ? '<img src="'+escapeAttribute(lens.photo)+'" alt="">'
       : silhouetteSVG(lens);
@@ -142,6 +149,89 @@
     if(diagram.scrollWidth>diagram.clientWidth) diagram.scrollLeft=(diagram.scrollWidth-diagram.clientWidth)/2;
   }
 
+  function openModel(lens,dialog){
+    dialog.classList.add('lens-overlay--model');
+    dialog.setAttribute('aria-label',(lens.name||'镜头')+'的三维结构');
+    dialog.innerHTML='<button class="lens-overlay-close" type="button" aria-label="关闭三维镜头">'+
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
+      '<div class="lens-model-shell"><div class="lens-model-stage" aria-busy="true">'+
+      '<img class="lens-model-poster" src="'+escapeAttribute(lens.photo)+'" alt="">'+
+      '<div class="lens-model-loading"><span role="status" aria-live="polite">正在加载三维镜头…</span>'+
+      '<button class="lens-model-retry" type="button" hidden>重试</button>'+
+      '<a class="lens-model-video" href="'+escapeAttribute(lens.preview)+'" hidden>播放动画</a></div></div>'+
+      '<div class="lens-model-controls"><button class="lens-model-toggle" type="button" disabled aria-pressed="false">展开零件</button>'+
+      '<input class="lens-model-range" type="range" min="0" max="100" step="1" value="0" aria-label="零件展开程度" aria-valuetext="已合拢" disabled>'+
+      '<button class="lens-model-reset" type="button" aria-label="重置视角" title="重置视角" disabled>'+
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div></div>';
+    dialog.querySelector('.lens-overlay-close').addEventListener('click',function(){dialog.close();});
+    dialog.showModal();
+    document.body.style.overflow='hidden';
+    dialog.querySelector('.lens-overlay-close').focus();
+    var stage=dialog.querySelector('.lens-model-stage');
+    var status=dialog.querySelector('[role="status"]');
+    var retry=dialog.querySelector('.lens-model-retry');
+    var video=dialog.querySelector('.lens-model-video');
+    var toggle=dialog.querySelector('.lens-model-toggle');
+    var range=dialog.querySelector('.lens-model-range');
+    var reset=dialog.querySelector('.lens-model-reset');
+    var controller=null,viewer=null,timer=null;
+    function stop(){
+      clearTimeout(timer);
+      if(controller) controller.abort();
+      if(viewer){viewer.dispose();viewer=null;}
+    }
+    cancelViewer=stop;
+    function fail(){
+      clearTimeout(timer);
+      stage.classList.remove('is-ready');
+      stage.setAttribute('aria-busy','false');
+      status.textContent=lens.preview?'三维镜头未能加载，可重试或播放动画。':'三维镜头未能加载，可点击重试。';
+      retry.hidden=false; video.hidden=!lens.preview;
+      toggle.disabled=true;range.disabled=true;reset.disabled=true;
+    }
+    function updateControls(value){
+      range.value=value;
+      range.setAttribute('aria-valuetext',value===0?'已合拢':value===100?'已展开':value+'%');
+      toggle.textContent=value>0?'合拢零件':'展开零件';
+      toggle.setAttribute('aria-pressed',String(value>0));
+    }
+    async function load(){
+      stop();
+      controller=new AbortController();
+      var signal=controller.signal;
+      stage.classList.remove('is-ready');stage.setAttribute('aria-busy','true');
+      status.textContent='正在加载三维镜头…';retry.hidden=true;video.hidden=true;
+      toggle.disabled=true;range.disabled=true;reset.disabled=true;updateControls(0);
+      timer=setTimeout(function(){fail();controller.abort();},60000);
+      try{
+        var module=await import('./assets/lens-viewer.js');
+        if(signal.aborted)return;
+        var instance=await module.createLensViewer({
+          host:stage,url:new URL(lens.model,document.baseURI).href,signal:signal,
+          onProgress:function(progress){
+            if(!signal.aborted)status.textContent=progress===null?'正在加载三维镜头…':progress<1?'正在加载三维镜头 '+Math.round(progress*100)+'%':'正在准备三维视图…';
+          },
+          onError:fail
+        });
+        if(signal.aborted){instance.dispose();return;}
+        viewer=instance;clearTimeout(timer);
+        stage.setAttribute('aria-busy','false');stage.classList.add('is-ready');
+        toggle.disabled=false;range.disabled=false;reset.disabled=false;
+        status.textContent='三维镜头已就绪';
+      }catch(error){if(!signal.aborted)fail();}
+    }
+    toggle.addEventListener('click',function(){
+      var value=Number(range.value)>0?0:100;
+      updateControls(value);if(viewer)viewer.setExpansion(value/100,true);
+    });
+    range.addEventListener('input',function(){
+      var value=Number(range.value);updateControls(value);if(viewer)viewer.setExpansion(value/100);
+    });
+    reset.addEventListener('click',function(){if(viewer)viewer.reset();});
+    retry.addEventListener('click',load);
+    load();
+  }
+
   function mount(container){
     fetch('lenses.json?t='+Date.now())
       .then(function(response){if(!response.ok) throw new Error('lenses.json');return response.json();})
@@ -154,15 +244,24 @@
           var button=document.createElement('button');
           button.type='button';
           button.className='lens-card';
-          button.setAttribute('aria-label','查看 '+(lens.name||'镜头')+'的结构图');
+          if(lens.model)button.classList.add('lens-card--model');
+          button.setAttribute('aria-label','查看 '+(lens.name||'镜头')+(lens.model?'的三维模型与零件展开动画':'的结构图'));
           if(lens.photo){
             var img=document.createElement('img');
             img.src=lens.photo;
             img.alt='';
             img.loading='lazy';
-            img.addEventListener('error',function(){button.innerHTML=silhouetteSVG(lens);},{once:true});
+            img.addEventListener('error',function(){
+              img.insertAdjacentHTML('afterend',silhouetteSVG(lens));
+              img.remove();
+            },{once:true});
             button.appendChild(img);
           }else button.innerHTML=silhouetteSVG(lens);
+          if(lens.model){
+            var hint=document.createElement('span');hint.className='lens-model-hint';
+            hint.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/></svg>';
+            button.appendChild(hint);
+          }
           button.addEventListener('click',function(){openLens(lens,button);});
           row.appendChild(button);
         });

@@ -2241,6 +2241,9 @@ els.lnBtn.addEventListener('click', async function(){
       if(idx === -1){ throw new Error('未找到要编辑的镜头'); }
       lens.id = lenses[idx].id;
       if(!photo && lenses[idx].photo){ lens.photo = lenses[idx].photo; }
+      // Preserve the web model and fallback when editing ordinary lens fields.
+      if(lenses[idx].model){ lens.model = lenses[idx].model; }
+      if(lenses[idx].preview){ lens.preview = lenses[idx].preview; }
       lenses[idx] = lens;
     } else {
       lens.id = String(Date.now());
