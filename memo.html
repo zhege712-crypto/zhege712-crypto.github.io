@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="sacred-background.css">
 <style>
 
 .memo-list{ border-top:1px solid var(--fog); padding-bottom:140px; }
@@ -18,7 +19,7 @@
 .memo-date{ font-family:var(--font-mono); font-size:0.7rem; color:var(--steel); letter-spacing:0.05em; padding-top:4px; }
 .memo-body{ min-width:0; }
 .memo-text{ font-size:1.02rem; line-height:1.8; color:var(--charcoal); white-space:pre-line; }
-.memo-img{ margin-top:14px; max-width:420px; border:1px solid var(--paper-2); border-radius:4px; }
+.memo-img{ margin-top:14px; max-width:min(100%,420px); border:1px solid var(--paper-2); border-radius:4px; }
 .memo-link{
   display:inline-flex; align-items:center; gap:8px; margin-top:14px;
   font-family:var(--font-mono); font-size:0.85rem; color:var(--accent-cobalt);
@@ -34,6 +35,7 @@
 </style>
 </head>
 <body>
+<canvas class="sacred-bg" id="sacred-bg" aria-hidden="true"></canvas>
 <header>
   <div class="wrap">
     <a class="logo" href="index.html">伞 umbrella</a>
@@ -139,6 +141,6 @@ function safeLink(value){
 })();
 </script>
 <script src="theme.js"></script>
+<script src="sacred-background.js"></script>
 </body>
 </html>
-

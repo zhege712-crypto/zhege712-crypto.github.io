@@ -9,8 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="sacred-background.css">
 <style>
-.hero{ min-height:78vh; display:flex; flex-direction:column; justify-content:center; position:relative; padding:120px 0 100px; background:var(--paper); }
+.hero{ min-height:78vh; display:flex; flex-direction:column; justify-content:center; position:relative; padding:120px 0 100px; background:transparent; }
 .hero-layout{ width:100%; }
 .hero-copy{ max-width:850px; }
 .hero .hero-layout h1{ font-size:clamp(2rem,3.4vw,3.4rem); line-height:1.35; }
@@ -32,6 +33,9 @@
 .hero-olive{ width:34px; height:34px; color:var(--accent-gold); opacity:0.85; margin-bottom:20px; }
 .hero-divider{ width:110px; height:11px; color:var(--fog); margin:26px 0 0; display:block; }
 .hero-scroll{ position:absolute; bottom:40px; left:32px; font-family:var(--font-mono); font-size:0.7rem; color:var(--steel); display:flex; align-items:center; gap:10px; letter-spacing:0.1em; }
+@media (min-width:1181px){ .hero-scroll{ left:104px; } }
+/* 1024 等中等宽度下，给右下角音乐球让出“查看全部”的点击空间。 */
+@media (min-width:641px) and (max-width:1240px){ .home-portfolio-heading{ padding-right:64px; } }
 .hero-scroll .line{ width:1px; height:40px; background:var(--fog); position:relative; overflow:hidden; }
 .hero-scroll .line::after{ content:''; position:absolute; top:-40px; left:0; width:100%; height:40px; background:var(--accent-red); animation:scrollline 2s ease-in-out infinite; }
 @keyframes scrollline{ 50%{ top:40px; } 100%{ top:40px; } }
@@ -165,6 +169,8 @@ footer{ padding:42px 0; text-align:center; font-family:var(--font-mono); font-si
 </style>
 </head>
 <body>
+
+<canvas class="sacred-bg" id="sacred-bg" aria-hidden="true"></canvas>
 
 <div class="page-content" id="page-content">
 
@@ -501,6 +507,7 @@ function safeLink(value){
 <script src="music.js"></script>
 <dialog class="home-viewer" id="home-viewer" aria-label="摄影作品大图"><button class="home-viewer-close" type="button">关闭</button><div class="home-viewer-image"></div><p></p></dialog>
 <script src="home-gallery.js"></script>
+<script src="sacred-background.js"></script>
 
 </body>
 </html>
