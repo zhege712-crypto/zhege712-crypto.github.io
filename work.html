@@ -253,7 +253,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   </div>
   <div class="gallery-wrap" id="gallery-wrap">
     <div class="photo-stage" id="photo-stage"></div>
-    <div class="lens-section" id="lens-section" role="region" aria-label="镜头图片" style="margin-top:80px;margin-bottom:0;"></div>
+    <div class="lens-section" id="lens-section" role="region" aria-label="镜头图片" hidden style="display:none;margin-top:80px;margin-bottom:0;"></div>
   </div>
 </div>
 <footer>
@@ -584,7 +584,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 })();
 </script>
 <script src="lens.js"></script>
-<script>if(window.LENS_UI){ window.LENS_UI.mount(document.getElementById('lens-section')); }</script>
+<script>
+  (function(){
+    var el = document.getElementById('lens-section');
+    if(window.LENS_UI && el && !el.hidden){ window.LENS_UI.mount(el); }
+  })();
+</script>
 <script src="theme.js"></script>
 <audio id="bg-music" loop preload="none">
   <source src="music/background.mp3" type="audio/mpeg">
