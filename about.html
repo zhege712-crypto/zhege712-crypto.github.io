@@ -69,70 +69,52 @@
   margin-bottom:24px;
 }
 
-/* ===== 玻璃材质背景板 ===== */
+/* ===== 联系方式纸面面板 ===== */
 .glass-panel{
-  background:color-mix(in srgb, var(--white) 36%, transparent);
-  backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%);
-  border:1px solid color-mix(in srgb, var(--white) 42%, transparent);
-  border-radius:18px;
-  box-shadow:0 10px 34px rgba(28,28,27,0.08), inset 0 1px 0 rgba(255,255,255,0.22);
-  padding:26px 28px;
+  background:var(--white);
+  border:1px solid var(--paper-2);
+  border-radius:var(--r-sm);
+  padding:28px 30px;
 }
 
-/* ===== 友情链接：文件夹抽拉效果（左对齐标题 "the end" 的 e） ===== */
-.folder{ position:relative; max-width:860px; margin:0 0 140px; }
+/* ===== 友情链接：极简折叠区 ===== */
+.folder{ position:relative; margin:0 0 110px; border-top:1px solid var(--paper-2); }
 .folder-tab{
-  position:relative; z-index:2;
+  width:100%;
   display:flex; align-items:baseline; gap:14px;
-  margin-left:30px; padding:11px 24px 12px;
-  background:color-mix(in srgb, var(--white) 78%, transparent);
-  border:1px solid var(--paper-2); border-bottom:none;
-  border-radius:12px 12px 0 0;
+  padding:22px 0;
+  background:transparent; border:0;
   cursor:pointer; text-align:left;
-  font-family:var(--font-display); font-weight:500; font-size:1.15rem; color:var(--ink);
-  box-shadow:0 -4px 14px rgba(28,28,27,0.05);
-  transition:color 0.3s ease, background 0.3s ease;
+  font-family:var(--font-display); font-weight:500; font-size:1.4rem; color:var(--ink);
+  transition:color 0.2s ease;
 }
-.folder-tab:hover{ color:var(--accent-red); background:color-mix(in srgb, var(--white) 90%, transparent); }
-.folder-tab .ft-count{ margin-left:auto; font-family:var(--font-mono); font-size:0.68rem; color:var(--steel); letter-spacing:0.05em; }
-.folder-tab .ft-icon{ font-family:var(--font-mono); font-size:0.95rem; color:var(--steel); transition:color 0.3s ease; }
+.folder-tab:hover{ color:var(--accent-red); }
+.folder-tab .ft-count{ margin-left:auto; font-family:var(--font-mono); font-size:0.7rem; color:var(--steel); letter-spacing:0.05em; }
+.folder-tab .ft-icon{ font-family:var(--font-mono); font-size:1rem; color:var(--steel); transition:color 0.2s ease; }
 .folder-tab:hover .ft-icon{ color:var(--accent-red); }
 .folder-body{
-  border:1px solid color-mix(in srgb, var(--white) 42%, transparent);
-  border-radius:6px 18px 18px 18px;
-  background:color-mix(in srgb, var(--white) 36%, transparent);
-  backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%);
-  box-shadow:0 10px 34px rgba(28,28,27,0.08), inset 0 10px 20px rgba(28,28,27,0.07);
   display:grid; grid-template-rows:0fr;
-  transition:grid-template-rows 0.5s cubic-bezier(0.4,0,0.2,1);
+  border-bottom:1px solid var(--paper-2);
+  transition:grid-template-rows 0.35s ease;
 }
 .folder.open .folder-body{ grid-template-rows:1fr; }
 .folder-papers{
   overflow:hidden; min-height:0;
-  padding:4px 26px 28px;
-  transform:translateY(-18px); opacity:0.5;
-  transition:transform 0.5s cubic-bezier(0.2,0.8,0.2,1), opacity 0.45s ease;
+  opacity:0;
+  transition:opacity 0.3s ease;
 }
-.folder.open .folder-papers{ transform:translateY(0); opacity:1; }
-.about-links-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:14px; }
+.folder.open .folder-papers{ opacity:1; }
+.about-links-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:16px; padding:4px 0 28px; }
 .about-links-grid a{
-  display:flex; flex-direction:column; gap:6px; padding:20px 22px;
-  background:var(--white); border:1px solid var(--paper-2); border-radius:10px;
-  transform:translateY(12px); opacity:0.65;
-  box-shadow:0 6px 18px rgba(28,28,27,0.05);
-  transition:transform 0.4s cubic-bezier(0.2,0.8,0.2,1), opacity 0.4s ease,
-             border-color 0.3s ease, box-shadow 0.3s ease;
-  transition-delay:calc(var(--i, 0) * 0.06s);
+  display:flex; flex-direction:column; gap:6px; padding:18px 20px;
+  background:var(--white); border:1px solid var(--paper-2); border-radius:var(--r-sm);
+  transition:border-color 0.2s ease, transform 0.2s ease;
 }
-.folder.open .about-links-grid a{
-  transform:translateY(0); opacity:1;
-}
-.about-links-grid a:hover{ border-color:var(--fog); box-shadow:0 12px 28px rgba(28,28,27,0.10); }
-.folder.open .about-links-grid a:hover{ transform:translateY(-2px); }
+.about-links-grid a:hover{ border-color:var(--fog); transform:translateY(-2px); }
 .about-links-grid .al-name{
-  font-family:var(--font-display); font-weight:500; font-size:1.15rem;
+  font-family:var(--font-display); font-weight:500; font-size:1.12rem;
   display:flex; justify-content:space-between; align-items:baseline; gap:10px;
-  transition:color 0.3s ease;
+  transition:color 0.2s ease;
 }
 .about-links-grid a:hover .al-name{ color:var(--accent-red); }
 .about-links-grid .al-desc{ font-size:0.85rem; color:var(--steel); line-height:1.6; }
@@ -202,9 +184,6 @@
   <div class="page-head">
     <span class="section-num">05 — 关于</span>
     <h1>the end <span style="color:var(--accent-gold);">?</span></h1>
-    <svg class="greek-divider" viewBox="0 0 100 10" fill="none" stroke="currentColor" stroke-width="1.2">
-      <path d="M0 5 H8 V0 H16 V10 H24 V0 H32 V10 H40 V0 H48 V10 H56 V0 H64 V10 H72 V0 H80 V10 H88 V0 H100"/>
-    </svg>
     <p class="page-note">这里存放着一些关于我的碎片</p>
   </div>
   <div class="about-content">

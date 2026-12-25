@@ -11,34 +11,32 @@
 <link rel="stylesheet" href="music.css">
 <link rel="stylesheet" href="sacred-background.css">
 <style>
-.article-list{ position:relative; padding-bottom:140px; }
-.article-list::before{
-  content:''; position:absolute; top:0; left:0; right:0; height:1px;
-  background:linear-gradient(90deg, transparent 0%, var(--fog) 6%, var(--fog) 94%, transparent 100%);
-}
+.article-list{ border-top:1px solid var(--paper-2); padding-bottom:120px; }
 .article-row{
-  position:relative;
-  display:grid; grid-template-columns:100px 1fr auto; gap:24px; align-items:baseline;
-  padding:26px 0;
-  transition:padding-left 0.3s ease;
+  display:grid; grid-template-columns:100px 1fr auto; gap:20px; align-items:baseline;
+  padding:24px 0; border-bottom:1px solid var(--paper-2);
+  transition:transform 0.2s ease;
 }
-.article-row::after{
-  content:''; position:absolute; left:0; right:0; bottom:0; height:1px;
-  background:linear-gradient(90deg, var(--fog) 0%, var(--fog) calc(45% - 16px), transparent calc(45% - 16px), transparent calc(45% + 16px), var(--fog) calc(45% + 16px), var(--fog) 100%);
-}
-.article-row:hover{ padding-left:14px; }
+.article-row:hover{ transform:translateX(8px); }
 .article-row .a-date{ font-family:var(--font-mono); font-size:0.72rem; color:var(--steel); }
-.article-row h3{ font-family:var(--font-display); font-weight:500; font-size:1.3rem; transition:color 0.3s ease; }
+.article-row h3{ font-family:var(--font-display); font-weight:500; font-size:1.3rem; transition:color 0.2s ease; }
 .article-row:hover h3{ color:var(--accent-red); }
-.article-row .a-tag{ font-family:var(--font-mono); font-size:0.68rem; color:var(--white); background:var(--charcoal); padding:5px 10px; letter-spacing:0.05em; white-space:nowrap; height:fit-content; }
+.article-row .a-tag{
+  font-family:var(--font-mono); font-size:0.66rem; color:var(--steel);
+  background:var(--paper-2); padding:3px 9px; border-radius:var(--r-sm);
+  letter-spacing:0.05em; white-space:nowrap; height:fit-content;
+}
 @media (max-width:640px){ .article-row{ grid-template-columns:1fr; gap:8px; } }
-.empty-state{ text-align:center; color:var(--steel); font-family:var(--font-mono); font-size:0.85rem; padding:60px 0; }
-.article-detail{ padding-bottom:140px; }
-.back-link{ font-family:var(--font-mono); font-size:0.75rem; color:var(--steel); display:inline-block; margin-bottom:44px; }
-.back-link:hover{ color:var(--accent-red); }
-.poem-meta{ font-family:var(--font-mono); font-size:0.72rem; color:var(--steel); margin-bottom:16px; }
-.poem-title{ font-family:var(--font-display); font-weight:500; font-size:clamp(1.8rem,5vw,2.6rem); margin-bottom:34px; }
-.greek-divider{ width:100px; height:10px; color:var(--fog); margin:22px 0; display:block; }
+.article-detail{ padding-bottom:120px; max-width:72ch; }
+.back-link{
+  display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 14px;
+  font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.05em;
+  color:var(--ink); background:var(--white); border:1px solid var(--fog); border-radius:var(--r-sm);
+  margin-bottom:36px; transition:border-color 0.2s ease, color 0.2s ease;
+}
+.back-link:hover{ color:var(--accent-red); border-color:var(--accent-red); }
+.poem-meta{ font-family:var(--font-mono); font-size:0.72rem; color:var(--steel); margin-bottom:14px; }
+.poem-title{ font-family:var(--font-display); font-weight:500; font-size:clamp(1.8rem,4.6vw,2.6rem); line-height:1.18; margin-bottom:24px; }
 .article-content{ white-space:pre-line; font-size:1.02rem; line-height:1.9; color:var(--charcoal); }
 </style>
 </head>
@@ -143,7 +141,7 @@
       '<a class="back-link" href="writing.html">← 返回文章列表</a>' +
       '<div class="poem-meta">' + escapeHtml(w.date) + (w.tag ? ' · ' + escapeHtml(w.tag) : '') + '</div>' +
       '<div class="poem-title">' + escapeHtml(w.title) + '</div>' +
-      '<svg class="greek-divider" viewBox="0 0 100 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 5 H8 V0 H16 V10 H24 V0 H32 V10 H40 V0 H48 V10 H56 V0 H64 V10 H72 V0 H80 V10 H88 V0 H100"/></svg>' +
+      '<hr class="ui-rule">' +
       '<div class="article-content">' + escapeHtml(w.content) + '</div>';
   }
   var params = new URLSearchParams(window.location.search);
