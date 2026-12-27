@@ -41,23 +41,28 @@
 }
 .a26-link:hover{ color:var(--accent-red); }
 
-/* 等高自适应画廊行：保留每张照片的原始长宽比，同时控制整体高度克制紧凑 */
+/* 非对称留白画册编排：不居中、不铺满，保留纸面呼吸感与原始画幅 */
 .a26-grid{
-  display:flex;
-  flex-direction:column;
-  gap:22px;
-  margin-top:26px;
-}
-.a26-row{
-  display:flex;
-  gap:16px;
-  align-items:flex-start;
-  width:100%;
+  display:grid;
+  grid-template-columns:repeat(12, minmax(0, 1fr));
+  column-gap:24px;
+  row-gap:68px;
+  align-items:start;
+  margin-top:44px;
 }
 .a26-plate{
   margin:0;
   min-width:0;
 }
+
+/* 7 拍非对称落位节奏（保留空白列，避免呆板居中或贴边铺满） */
+.a26-plate.pos-1{ grid-column:1 / span 6; }
+.a26-plate.pos-2{ grid-column:2 / span 4; }
+.a26-plate.pos-3{ grid-column:8 / span 4; margin-top:64px; }
+.a26-plate.pos-4{ grid-column:4 / span 9; }
+.a26-plate.pos-5{ grid-column:2 / span 3; margin-top:24px; }
+.a26-plate.pos-6{ grid-column:7 / span 5; }
+.a26-plate.pos-7{ grid-column:5 / span 6; }
 
 .a26-trigger{
   display:block; width:100%; padding:0; border:0;
@@ -77,7 +82,7 @@
 
 .a26-caption{
   display:flex; justify-content:space-between; align-items:baseline;
-  gap:10px; margin-top:8px; padding-top:7px;
+  gap:10px; margin-top:9px; padding-top:7px;
   border-top:1px solid var(--paper-2);
 }
 .a26-cap-left{
@@ -177,12 +182,32 @@ dialog.a26-dialog[open]{
 }
 .a26-exif{ color:var(--charcoal); }
 
-@media (max-width:640px){
+@media (max-width:760px){
   .a26-section{ padding:0 0 64px; }
-  .a26-grid{ gap:22px; margin-top:20px; }
-  .a26-row{ flex-direction:column; gap:22px; max-width:none !important; }
-  .a26-plate{ flex:none !important; width:100%; }
-  .a26-trigger img{ max-height:68svh; width:100%; object-fit:contain; background:var(--paper-2); }
+  .a26-grid{
+    display:flex;
+    flex-direction:column;
+    gap:40px;
+    margin-top:28px;
+  }
+  .a26-plate,
+  .a26-plate.pos-1,
+  .a26-plate.pos-2,
+  .a26-plate.pos-3,
+  .a26-plate.pos-4,
+  .a26-plate.pos-5,
+  .a26-plate.pos-6,
+  .a26-plate.pos-7{
+    grid-column:auto;
+    margin-top:0;
+    width:86%;
+  }
+  .a26-plate.pos-2,
+  .a26-plate.pos-5{ width:74%; }
+  .a26-plate.pos-3,
+  .a26-plate.pos-6{ width:76%; margin-left:auto; }
+  .a26-plate.pos-4{ width:94%; margin-left:auto; }
+  .a26-plate.pos-7{ width:86%; margin-left:auto; }
   .a26-bar{ padding:12px 16px; }
   .a26-stage{ padding:16px 16px 56px; }
   .a26-stage img{ max-height:calc(100dvh - 220px); }
