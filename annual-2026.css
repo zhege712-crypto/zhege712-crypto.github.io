@@ -1,0 +1,197 @@
+/* ============================================================
+   annual-2026.css — 2026 年度照片画册特展板块
+   延续全站纸本画册视觉体系：作品直角无裁切，控件 4px 圆角。
+   ============================================================ */
+
+.a26-section{
+  padding:0 0 96px;
+  scroll-margin-top:96px;
+}
+.a26-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:20px; flex-wrap:wrap;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--paper-2);
+}
+.a26-head-main{ min-width:0; }
+.a26-head h2{
+  font-family:var(--font-display); font-weight:500;
+  font-size:clamp(1.6rem, 3.2vw, 2.2rem); line-height:1.15; letter-spacing:-0.015em;
+  color:var(--ink);
+}
+.a26-note{
+  margin-top:8px; font-size:0.9rem; color:var(--steel); max-width:56ch;
+}
+.a26-head-meta{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.a26-status{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.06em;
+  color:var(--steel);
+}
+.a26-status-dot{
+  width:6px; height:6px; border-radius:50%;
+  background:var(--accent-red); flex-shrink:0;
+}
+.a26-link{
+  display:inline-flex; align-items:center; gap:8px; min-height:36px;
+  font-family:var(--font-mono); font-size:0.74rem; letter-spacing:0.06em;
+  color:var(--charcoal); transition:color 0.2s ease;
+}
+.a26-link:hover{ color:var(--accent-red); }
+
+/* 12 列画册排版：保留每张照片的原始长宽比，不强行裁切 */
+.a26-grid{
+  display:grid;
+  grid-template-columns:repeat(12, minmax(0, 1fr));
+  gap:36px 28px;
+  align-items:end;
+  margin-top:32px;
+}
+.a26-plate{
+  margin:0; min-width:0;
+  grid-column:span 6;
+}
+.a26-plate.span-full{ grid-column:1 / -1; }
+.a26-plate.span-eight{ grid-column:span 8; }
+.a26-plate.span-four{ grid-column:span 4; }
+.a26-plate.span-half{ grid-column:span 6; }
+
+.a26-trigger{
+  display:block; width:100%; padding:0; border:0;
+  background:var(--paper-2);
+  border-radius:var(--r-none, 0px);
+  overflow:hidden; cursor:zoom-in;
+  position:relative;
+}
+.a26-trigger img{
+  display:block; width:100%; height:auto;
+  transition:transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.a26-trigger:hover img,
+.a26-trigger:focus-visible img{
+  transform:scale(1.018);
+}
+
+.a26-caption{
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:14px; margin-top:11px; padding-top:9px;
+  border-top:1px solid var(--paper-2);
+}
+.a26-cap-left{
+  display:flex; align-items:baseline; gap:10px; min-width:0;
+}
+.a26-num{
+  font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.08em;
+  color:var(--accent-red); flex-shrink:0;
+}
+.a26-title{
+  font-family:var(--font-display); font-weight:500; font-size:1.02rem;
+  color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.a26-cap-right{
+  font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.04em;
+  color:var(--steel); white-space:nowrap; flex-shrink:0;
+}
+
+.a26-empty{
+  padding:48px 0; text-align:center;
+  font-family:var(--font-mono); font-size:0.8rem; color:var(--steel);
+}
+
+/* 原生 <dialog> 全屏画册展台 */
+dialog.a26-dialog{
+  position:fixed; inset:0;
+  width:100%; height:100%; max-width:none; max-height:none;
+  margin:0; padding:0; border:0;
+  background:var(--paper); color:var(--ink);
+}
+dialog.a26-dialog:modal{
+  overscroll-behavior:contain;
+}
+dialog.a26-dialog::backdrop{
+  background:rgba(16, 16, 15, 0.82);
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+dialog.a26-dialog[open]{
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+}
+
+.a26-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:16px 28px;
+  border-bottom:1px solid var(--paper-2);
+}
+.a26-bar-left{
+  display:flex; align-items:baseline; gap:12px; min-width:0;
+}
+.a26-dialog-heading{
+  font-family:var(--font-display); font-weight:500; font-size:1.08rem;
+  color:var(--ink); margin:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.a26-counter{
+  font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em;
+  color:var(--steel); flex-shrink:0;
+}
+
+.a26-stage{
+  position:relative; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px 76px;
+  cursor:zoom-out;
+}
+.a26-stage img{
+  max-width:100%; max-height:calc(100dvh - 188px);
+  width:auto; height:auto; object-fit:contain;
+  border-radius:var(--r-none, 0px);
+  cursor:default;
+  transition:opacity 0.18s ease;
+}
+.a26-stage img.is-swapping{ opacity:0.15; }
+
+.a26-nav{
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:44px; height:44px;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--white); color:var(--ink);
+  border:1px solid var(--fog); border-radius:var(--r-sm, 4px);
+  font-family:var(--font-mono); font-size:1rem;
+  cursor:pointer; transition:border-color 0.2s ease, color 0.2s ease;
+}
+.a26-nav:hover{ border-color:var(--accent-red); color:var(--accent-red); }
+.a26-prev{ left:20px; }
+.a26-next{ right:20px; }
+
+.a26-colophon{
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:16px; flex-wrap:wrap;
+  padding:14px 28px max(16px, env(safe-area-inset-bottom));
+  border-top:1px solid var(--paper-2);
+  font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.04em;
+  color:var(--steel);
+}
+.a26-exif{ color:var(--charcoal); }
+
+@media (max-width:760px){
+  .a26-section{ padding:0 0 72px; }
+  .a26-grid{ grid-template-columns:1fr; gap:28px; margin-top:24px; }
+  .a26-plate,
+  .a26-plate.span-full,
+  .a26-plate.span-eight,
+  .a26-plate.span-four,
+  .a26-plate.span-half{ grid-column:1 / -1; }
+  .a26-bar{ padding:12px 16px; }
+  .a26-stage{ padding:16px 16px 56px; }
+  .a26-stage img{ max-height:calc(100dvh - 220px); }
+  .a26-nav{
+    top:auto; bottom:10px; transform:none;
+    width:40px; height:40px;
+  }
+  .a26-prev{ left:calc(50% - 48px); }
+  .a26-next{ right:calc(50% - 48px); }
+  .a26-colophon{ padding:12px 16px max(14px, env(safe-area-inset-bottom)); gap:6px; }
+}
