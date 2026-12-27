@@ -43,32 +43,29 @@
       "image": "photos/annual-2026/04-night-pigeon.jpg",
       "width": 2600,
       "height": 903,
-      "span": "full",
       "camera": "Canon EOS R6m2",
       "lens": "EF70-200mm f/2.8L USM",
       "spec": "95mm · f/2.8 · 1/200s · ISO 2000"
     },
     {
       "id": "2026-05",
-      "date": "2026-10-27",
-      "image": "photos/annual-2026/05-full-moon.jpg",
-      "width": 2200,
-      "height": 1467,
-      "span": "eight",
-      "camera": "Canon EOS R6m2",
-      "lens": "EF70-200mm f/2.8L USM",
-      "spec": "200mm · f/8 · 1/500s · ISO 1250"
-    },
-    {
-      "id": "2026-06",
       "date": "2026",
       "image": "photos/annual-2026/06-mist-reflection.jpg",
       "width": 1238,
       "height": 2200,
-      "span": "four",
       "camera": "",
       "lens": "",
       "spec": ""
+    },
+    {
+      "id": "2026-06",
+      "date": "2026-10-27",
+      "image": "photos/annual-2026/05-full-moon.jpg",
+      "width": 2200,
+      "height": 1467,
+      "camera": "Canon EOS R6m2",
+      "lens": "EF70-200mm f/2.8L USM",
+      "spec": "200mm · f/8 · 1/500s · ISO 1250"
     },
     {
       "id": "2026-07",
@@ -76,7 +73,6 @@
       "image": "photos/annual-2026/07-statue-sky.jpg",
       "width": 1820,
       "height": 1024,
-      "span": "full",
       "camera": "",
       "lens": "",
       "spec": ""
