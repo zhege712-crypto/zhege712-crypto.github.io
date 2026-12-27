@@ -7,6 +7,62 @@
   padding:0 0 96px;
   scroll-margin-top:96px;
 }
+
+/* 首页专用：极简无图文字指引卡片 */
+.a26-card-wrap{
+  padding:0 0 88px;
+}
+.a26-card{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:28px;
+  padding:28px 32px;
+  background:var(--white);
+  border:1px solid var(--paper-2);
+  border-radius:var(--r-sm, 4px);
+  transition:border-color 0.2s ease, transform 0.2s ease;
+}
+.a26-card:hover{
+  border-color:var(--fog);
+  transform:translateY(-2px);
+}
+.a26-card-year{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(2rem, 3.6vw, 2.8rem);
+  line-height:1;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+  padding-right:24px;
+  border-right:1px solid var(--paper-2);
+}
+.a26-card-body{ min-width:0; }
+.a26-card-top{
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+}
+.a26-card-title{
+  font-family:var(--font-display); font-weight:500; font-size:1.3rem;
+  color:var(--ink); transition:color 0.2s ease;
+}
+.a26-card:hover .a26-card-title{ color:var(--accent-red); }
+.a26-card-desc{
+  margin-top:6px; font-size:0.88rem; color:var(--steel);
+}
+.a26-card-cta{
+  font-family:var(--font-mono); font-size:0.74rem; letter-spacing:0.06em;
+  color:var(--charcoal); white-space:nowrap;
+  transition:color 0.2s ease, transform 0.2s ease;
+}
+.a26-card:hover .a26-card-cta{
+  color:var(--accent-red);
+  transform:translateX(4px);
+}
+@media (max-width:720px){
+  .a26-card-wrap{ padding:0 0 64px; }
+  .a26-card{ grid-template-columns:1fr; gap:14px; padding:22px 20px; }
+  .a26-card-year{ padding-right:0; padding-bottom:12px; border-right:0; border-bottom:1px solid var(--paper-2); }
+}
 .a26-head{
   display:flex; align-items:flex-end; justify-content:space-between;
   gap:20px; flex-wrap:wrap;

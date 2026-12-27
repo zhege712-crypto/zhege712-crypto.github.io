@@ -269,13 +269,23 @@
     host.appendChild(grid);
   }
 
+  function renderCardInto(host, data){
+    var photos = (data && Array.isArray(data.photos)) ? data.photos : [];
+    var statusEl = host.querySelector('[data-a26-card-status]');
+    if(statusEl){
+      statusEl.textContent = '已收录 ' + pad2(photos.length) + ' 幅' + (data && data.status ? ' · ' + data.status : '');
+    }
+  }
+
   function init(){
     var hosts = document.querySelectorAll('[data-annual-2026]');
-    if(!hosts.length) return;
+    var cards = document.querySelectorAll('[data-annual-2026-card]');
+    if(!hosts.length && !cards.length) return;
     fetch(DATA_URL + '?t=' + Date.now())
       .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(data){
         hosts.forEach(function(host){ renderInto(host, data); });
+        cards.forEach(function(card){ renderCardInto(card, data); });
       })
       .catch(function(){
         hosts.forEach(function(host){
