@@ -48,5 +48,19 @@
     "accent": "#000000",
     "music": "",
     "cardBg": ""
+  },
+  {
+    "id": "birding",
+    "name": "观鸟记录",
+    "desc": "田野手账与羽翼名录 · Paridae Log",
+    "layout": "timeline",
+    "bg": "photos/20261215-snow-bird.jpg",
+    "bgStyle": "",
+    "accent": "#4f7058",
+    "music": "",
+    "cardBg": "",
+    "modules": [
+      "birding"
+    ]
   }
 ]

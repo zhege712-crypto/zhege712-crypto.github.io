@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "id": "bird-20261215",
+      "name": "灰喜鹊",
+      "nameEn": "Azure-winged Magpie",
+      "latin": "Cyanopica cyanus",
+      "order": "雀形目",
+      "family": "鸦科",
+      "date": "2026-12-15",
+      "location": "待补充",
+      "photo": "photos/20261215-snow-bird.jpg",
+      "note": "雪落枝头，数只成群停栖在灌木丛中，蓝灰长尾在红跑道背景里格外清冷。（初判种名，可随时核对修改）"
+    },
+    {
+      "id": "bird-20261128",
+      "name": "绿头鸭（雌）",
+      "nameEn": "Mallard",
+      "latin": "Anas platyrhynchos",
+      "order": "雁形目",
+      "family": "鸭科",
+      "date": "2026-11-28",
+      "location": "待补充",
+      "photo": "photos/20261128-ducks.jpg",
+      "note": "秋日残荷间的金色水面，两只并游，翅镜蓝紫光清晰可见。（初判种名，可随时核对修改）"
+    },
+    {
+      "id": "bird-20260924",
+      "name": "原鸽（白鸽）",
+      "nameEn": "Rock Dove",
+      "latin": "Columba livia",
+      "order": "鸽形目",
+      "family": "鸠鸽科",
+      "date": "2026-09-24",
+      "location": "待补充",
+      "photo": "photos/annual-2026/04-night-pigeon.jpg",
+      "note": "夜色中从木质鸽舍旁展翼掠过，EF 70-200mm f/2.8 抓拍。"
+    },
+    {
+      "id": "bird-20260109",
+      "name": "白鹭",
+      "nameEn": "Little Egret",
+      "latin": "Egretta garzetta",
+      "order": "鹈形目",
+      "family": "鹭科",
+      "date": "2026-01-09",
+      "location": "待补充",
+      "photo": "photos/20260109-egret.jpg",
+      "note": "傍晚湖畔石堤边静立觅食，远岸是散步的游人与低垂斜阳。（初判种名，可随时核对修改）"
+    },
+    {
+      "id": "bird-20260101",
+      "name": "原鸽（家鸽）",
+      "nameEn": "Rock Dove",
+      "latin": "Columba livia",
+      "order": "鸽形目",
+      "family": "鸠鸽科",
+      "date": "2026-01-01",
+      "location": "中国·香港",
+      "photo": "photos/hkbirds01.png",
+      "note": "贴着粉墙与街巷低空双飞，留下一瞬张开的羽翼轮廓。"
+    },
+    {
+      "id": "bird-20251130",
+      "name": "绿颊锥尾鹦鹉（园养）",
+      "nameEn": "Green-cheeked Parakeet",
+      "latin": "Pyrrhura molinae",
+      "order": "鹦形目",
+      "family": "鹦鹉科",
+      "date": "2025-11-30",
+      "location": "南京·红山",
+      "photo": "photos/hongshanbirds01.png",
+      "note": "停在木梁端头逆光晒太阳，暖橙腹羽映着秋日斑驳树影。（初判种名，可随时核对修改）"
+    },
+    {
+      "id": "bird-20251019",
+      "name": "珠颈斑鸠",
+      "nameEn": "Spotted Dove",
+      "latin": "Spilopelia chinensis",
+      "order": "鸽形目",
+      "family": "鸠鸽科",
+      "date": "2025-10-19",
+      "location": "待补充",
+      "photo": "photos/forest-bird.jpg",
+      "note": "林间石阶拐角处忽然起飞，展尾露出标志性的白色外侧尾端。（初判种名，可随时核对修改）"
+    }
+  ]
+}

@@ -532,6 +532,8 @@ button:disabled{ background:var(--fog); cursor:not-allowed; }
     <div class="row">
       <label style="display:flex; align-items:center; gap:6px; margin:0; font-family:var(--font-mono); font-size:0.7rem; text-transform:none; letter-spacing:0;"><input type="checkbox" id="al-mod-gacha" style="width:auto;"> 抽卡统计</label>
       <label style="display:flex; align-items:center; gap:6px; margin:0; font-family:var(--font-mono); font-size:0.7rem; text-transform:none; letter-spacing:0;"><input type="checkbox" id="al-mod-gamebox" style="width:auto;"> 游戏箱</label>
+      <label style="display:flex; align-items:center; gap:6px; margin:0; font-family:var(--font-mono); font-size:0.7rem; text-transform:none; letter-spacing:0;"><input type="checkbox" id="al-mod-characters" style="width:auto;"> 角色箱</label>
+      <label style="display:flex; align-items:center; gap:6px; margin:0; font-family:var(--font-mono); font-size:0.7rem; text-transform:none; letter-spacing:0;"><input type="checkbox" id="al-mod-birding" style="width:auto;"> 观鸟名录</label>
     </div>
     <button id="album-add-btn">新建档案</button>
     <div class="status" id="album-status"></div>
@@ -1753,6 +1755,8 @@ els.alBtn.addEventListener('click', async function(){
     var modules = [];
     if(document.getElementById('al-mod-gacha').checked) modules.push('gacha');
     if(document.getElementById('al-mod-gamebox').checked) modules.push('gamebox');
+    if(document.getElementById('al-mod-characters').checked) modules.push('characters');
+    if(document.getElementById('al-mod-birding').checked) modules.push('birding');
     var albumObj = { id: String(Date.now()), name: name, desc: desc, layout: layout, bg: bg, bgStyle: bgStyle, accent: accent, music: music, cardBg: cardBg };
     if(modules.length) albumObj.modules = modules;
     albums.push(albumObj);
@@ -1872,6 +1876,8 @@ async function loadAlbumManageList(){
           '<label>启用模块</label><div class="row" style="align-items:center;">' +
             '<label style="display:flex; align-items:center; gap:6px; margin:0; font-family:var(--font-mono); font-size:0.7rem; text-transform:none; letter-spacing:0;"><input type="checkbox" class="al-e-mod-gacha" style="width:auto;"' + ((a.modules || []).indexOf('gacha') !== -1 ? ' checked' : '') + '> 抽卡统计</label>' +
             '<label style="display:flex; align-items:center; gap:6px; margin:0; font-family:var(--font-mono); font-size:0.7rem; text-transform:none; letter-spacing:0;"><input type="checkbox" class="al-e-mod-gamebox" style="width:auto;"' + ((a.modules || []).indexOf('gamebox') !== -1 ? ' checked' : '') + '> 游戏箱</label>' +
+            '<label style="display:flex; align-items:center; gap:6px; margin:0; font-family:var(--font-mono); font-size:0.7rem; text-transform:none; letter-spacing:0;"><input type="checkbox" class="al-e-mod-characters" style="width:auto;"' + ((a.modules || []).indexOf('characters') !== -1 ? ' checked' : '') + '> 角色箱</label>' +
+            '<label style="display:flex; align-items:center; gap:6px; margin:0; font-family:var(--font-mono); font-size:0.7rem; text-transform:none; letter-spacing:0;"><input type="checkbox" class="al-e-mod-birding" style="width:auto;"' + ((a.modules || []).indexOf('birding') !== -1 ? ' checked' : '') + '> 观鸟名录</label>' +
           '</div>' +
           '<div class="row"><button class="mi-f-save" type="button">保存</button><button class="mi-f-cancel" type="button">取消</button></div>';
         editBox.querySelector('.mi-f-save').addEventListener('click', async function(){
@@ -1981,6 +1987,8 @@ async function saveAlbum(id, editBox){
       var eMods = [];
       if(editBox.querySelector('.al-e-mod-gacha').checked) eMods.push('gacha');
       if(editBox.querySelector('.al-e-mod-gamebox').checked) eMods.push('gamebox');
+      if(editBox.querySelector('.al-e-mod-characters').checked) eMods.push('characters');
+      if(editBox.querySelector('.al-e-mod-birding').checked) eMods.push('birding');
       if(eMods.length){ target.modules = eMods; } else { delete target.modules; }
     }
 
@@ -2101,7 +2109,7 @@ async function unassignMemos(albumId){
 // ============================================================
 // 档案模块数据管理（platform-data/<模块>_<档案id>.json）
 // ============================================================
-var MODULE_META = { gacha: '抽卡统计', gamebox: '游戏箱' };
+var MODULE_META = { gacha: '抽卡统计', gamebox: '游戏箱', characters: '角色箱', birding: '观鸟名录' };
 function modDataPath(k, id){ return 'platform-data/' + k + '_' + id + '.json'; }
 function setModState(seg, text){
   var el = seg.querySelector('.mi-mod-state');

@@ -143,7 +143,56 @@
   '.ch-ov-meta{ display:flex; gap:8px; flex-wrap:wrap; }' +
   '.ch-ov-desc{ font-size:0.92rem; line-height:1.7; color:var(--charcoal); }' +
   '.ch-ov-quote{ padding:14px 16px; border-left:2px solid var(--av-accent, var(--accent-red)); background:var(--paper); font-family:var(--font-display); font-style:italic; font-size:0.95rem; color:var(--charcoal); }' +
-  '@media (max-width:640px){ .ch-ov-card{ flex-direction:column; } .ch-ov-img{ width:100%; max-width:none; aspect-ratio:16/10; } }';
+  '@media (max-width:640px){ .ch-ov-card{ flex-direction:column; } .ch-ov-img{ width:100%; max-width:none; aspect-ratio:16/10; } }' +
+
+  /* ---- 观鸟名录（birding） ---- */
+  '.bd-bar{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:22px; }' +
+  '.bd-filters{ display:flex; gap:8px; flex-wrap:wrap; }' +
+  '.bd-filters button{ padding:6px 13px; background:var(--white); border:1px solid var(--fog); border-radius:var(--r-sm, 4px); font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.05em; color:var(--steel); cursor:pointer; transition:border-color 0.2s ease, color 0.2s ease; }' +
+  '.bd-filters button:hover{ color:var(--ink); border-color:var(--charcoal); }' +
+  '.bd-filters button.on{ border-color:var(--av-accent, var(--accent-red)); color:var(--av-accent, var(--accent-red)); }' +
+  '.bd-summary{ font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.05em; color:var(--steel); }' +
+  '.bd-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; }' +
+  '.bd-card{ display:flex; flex-direction:column; padding:0; text-align:left; background:var(--white); border:1px solid var(--paper-2); border-radius:var(--r-sm, 4px); overflow:hidden; cursor:pointer; transition:border-color 0.2s ease, transform 0.2s ease; }' +
+  '.bd-card:hover{ border-color:var(--fog); transform:translateY(-2px); }' +
+  '.bd-thumb{ position:relative; width:100%; aspect-ratio:4/3; background:var(--paper-2); overflow:hidden; }' +
+  '.bd-thumb img{ width:100%; height:100%; object-fit:cover; transition:transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }' +
+  '.bd-card:hover .bd-thumb img{ transform:scale(1.025); }' +
+  '.bd-thumb-empty{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:2rem; color:var(--steel); }' +
+  '.bd-body{ display:flex; flex-direction:column; flex:1; gap:10px; padding:16px 18px 18px; }' +
+  '.bd-names{ display:flex; flex-direction:column; gap:3px; }' +
+  '.bd-cn{ font-family:var(--font-display); font-weight:500; font-size:1.2rem; line-height:1.2; color:var(--ink); transition:color 0.2s ease; }' +
+  '.bd-card:hover .bd-cn{ color:var(--av-accent, var(--accent-red)); }' +
+  '.bd-en{ font-size:0.78rem; color:var(--steel); line-height:1.35; }' +
+  '.bd-latin{ font-family:var(--font-display); font-style:italic; font-size:0.78rem; color:var(--steel); line-height:1.35; }' +
+  '.bd-tax{ display:flex; gap:6px; flex-wrap:wrap; }' +
+  '.bd-chip{ font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.05em; color:var(--steel); background:var(--paper-2); padding:3px 8px; border-radius:var(--r-sm, 4px); }' +
+  '.bd-note{ font-size:0.86rem; line-height:1.65; color:var(--charcoal); }' +
+  '.bd-foot{ margin-top:auto; padding-top:10px; border-top:1px solid var(--paper-2); display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-family:var(--font-mono); font-size:0.68rem; color:var(--steel); letter-spacing:0.04em; }' +
+
+  /* 观鸟详情原生 <dialog> */
+  'dialog.bd-dialog{ position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:var(--paper); color:var(--ink); }' +
+  'dialog.bd-dialog:modal{ overscroll-behavior:contain; }' +
+  'dialog.bd-dialog::backdrop{ background:rgba(16,16,15,0.82); overflow:hidden; overscroll-behavior:contain; }' +
+  'dialog.bd-dialog[open]{ display:grid; grid-template-rows:auto 1fr; }' +
+  '.bd-d-bar{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 28px; border-bottom:1px solid var(--paper-2); }' +
+  '.bd-d-bar-left{ display:flex; align-items:baseline; gap:12px; min-width:0; }' +
+  '.bd-d-counter{ font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; color:var(--steel); flex-shrink:0; }' +
+  '.bd-d-title{ font-family:var(--font-display); font-weight:500; font-size:1.08rem; color:var(--ink); margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }' +
+  '.bd-d-actions{ display:flex; align-items:center; gap:8px; }' +
+  '.bd-d-btn{ min-height:36px; padding:0 14px; background:var(--white); color:var(--ink); border:1px solid var(--fog); border-radius:var(--r-sm, 4px); font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.05em; cursor:pointer; transition:border-color 0.2s ease, color 0.2s ease; }' +
+  '.bd-d-btn:hover{ border-color:var(--accent-red); color:var(--accent-red); }' +
+  '.bd-d-content{ overflow:auto; display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(260px, 0.85fr); gap:32px; align-items:center; max-width:1180px; width:100%; margin:0 auto; padding:28px 32px 40px; }' +
+  '.bd-d-media{ display:flex; align-items:center; justify-content:center; background:var(--paper-2); }' +
+  '.bd-d-media img{ max-width:100%; max-height:calc(100dvh - 150px); width:auto; height:auto; object-fit:contain; }' +
+  '.bd-d-info{ display:flex; flex-direction:column; gap:14px; min-width:0; }' +
+  '.bd-d-cn{ font-family:var(--font-display); font-weight:500; font-size:1.8rem; line-height:1.15; color:var(--ink); }' +
+  '.bd-d-sub{ display:flex; flex-direction:column; gap:4px; }' +
+  '.bd-d-meta{ display:grid; grid-template-columns:auto 1fr; gap:8px 16px; padding:14px 0; border-top:1px solid var(--paper-2); border-bottom:1px solid var(--paper-2); font-family:var(--font-mono); font-size:0.74rem; }' +
+  '.bd-d-meta dt{ color:var(--steel); }' +
+  '.bd-d-meta dd{ color:var(--ink); margin:0; }' +
+  '.bd-d-note{ font-size:0.95rem; line-height:1.8; color:var(--charcoal); white-space:pre-line; }' +
+  '@media (max-width:820px){ .bd-d-bar{ padding:12px 16px; } .bd-d-content{ grid-template-columns:1fr; gap:20px; padding:18px 16px 32px; align-items:start; } .bd-d-media img{ max-height:54dvh; } }';
 
   injectCSS(MODULE_CSS);
 
@@ -604,6 +653,313 @@
             build();
           });
       }
+    }
+  };
+
+  /* ============================================================
+     观鸟名录模块（birding）
+     数据来源：platform-data/birding_<albumId>.json
+     ============================================================ */
+  NS.birding = {
+    key: 'birding',
+    title: '观鸟名录',
+    init: function(el, album){
+      var records = [];
+      var activeFamily = 'all';
+      var dialog = null;
+      var viewList = [];
+      var viewIndex = 0;
+      var dEls = null;
+
+      function pad2(n){ return n < 10 ? '0' + n : String(n); }
+
+      function uniqueSpeciesCount(arr){
+        var set = {};
+        var count = 0;
+        arr.forEach(function(r){
+          var k = (r.latin || r.name || '').trim().toLowerCase();
+          if(k && !set[k]){ set[k] = true; count++; }
+        });
+        return count;
+      }
+
+      function ensureDialog(){
+        if(dialog) return dialog;
+        dialog = document.createElement('dialog');
+        dialog.className = 'bd-dialog';
+        dialog.setAttribute('closedby', 'any');
+        dialog.setAttribute('aria-labelledby', 'bd-dialog-title');
+
+        var bar = document.createElement('div');
+        bar.className = 'bd-d-bar';
+        var barLeft = document.createElement('div');
+        barLeft.className = 'bd-d-bar-left';
+        var counter = document.createElement('span');
+        counter.className = 'bd-d-counter';
+        var title = document.createElement('h1');
+        title.id = 'bd-dialog-title';
+        title.className = 'bd-d-title';
+        barLeft.append(counter, title);
+
+        var actions = document.createElement('div');
+        actions.className = 'bd-d-actions';
+        var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'bd-d-btn';
+        prevBtn.setAttribute('aria-label', '上一条');
+        prevBtn.textContent = '←';
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'bd-d-btn';
+        nextBtn.setAttribute('aria-label', '下一条');
+        nextBtn.textContent = '→';
+        var closeForm = document.createElement('form');
+        closeForm.method = 'dialog';
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'submit';
+        closeBtn.className = 'bd-d-btn';
+        closeBtn.textContent = '关闭';
+        closeBtn.setAttribute('autofocus', '');
+        closeForm.appendChild(closeBtn);
+        actions.append(prevBtn, nextBtn, closeForm);
+        bar.append(barLeft, actions);
+
+        var content = document.createElement('div');
+        content.className = 'bd-d-content';
+        var media = document.createElement('div');
+        media.className = 'bd-d-media';
+        var img = document.createElement('img');
+        img.alt = '';
+        media.appendChild(img);
+
+        var info = document.createElement('div');
+        info.className = 'bd-d-info';
+        var cn = document.createElement('div');
+        cn.className = 'bd-d-cn';
+        var sub = document.createElement('div');
+        sub.className = 'bd-d-sub';
+        var en = document.createElement('span');
+        en.className = 'bd-en';
+        var latin = document.createElement('span');
+        latin.className = 'bd-latin';
+        sub.append(en, latin);
+        var tax = document.createElement('div');
+        tax.className = 'bd-tax';
+        var meta = document.createElement('dl');
+        meta.className = 'bd-d-meta';
+        var note = document.createElement('p');
+        note.className = 'bd-d-note';
+        info.append(cn, sub, tax, meta, note);
+
+        content.append(media, info);
+        dialog.append(bar, content);
+        document.body.appendChild(dialog);
+
+        dEls = { counter: counter, title: title, img: img, media: media, cn: cn, en: en, latin: latin, tax: tax, meta: meta, note: note, closeBtn: closeBtn };
+
+        prevBtn.addEventListener('click', function(){ showDetail(viewIndex - 1); });
+        nextBtn.addEventListener('click', function(){ showDetail(viewIndex + 1); });
+        dialog.addEventListener('keydown', function(e){
+          if(e.key === 'ArrowLeft'){ e.preventDefault(); showDetail(viewIndex - 1); }
+          else if(e.key === 'ArrowRight'){ e.preventDefault(); showDetail(viewIndex + 1); }
+        });
+        dialog.addEventListener('close', function(){ dialog.returnValue = ''; });
+
+        if(!('closedBy' in HTMLDialogElement.prototype)){
+          var pressedOutside = false;
+          function outside(e){
+            var r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          }
+          dialog.addEventListener('pointerdown', function(e){ pressedOutside = outside(e); });
+          dialog.addEventListener('pointerup', function(e){ if(pressedOutside && outside(e)) dialog.close(); });
+        }
+        return dialog;
+      }
+
+      function showDetail(idx){
+        if(!viewList.length || !dEls) return;
+        viewIndex = (idx + viewList.length) % viewList.length;
+        var b = viewList[viewIndex];
+        dEls.counter.textContent = pad2(viewIndex + 1) + ' / ' + pad2(viewList.length);
+        dEls.title.textContent = b.name || '观鸟记录';
+        dEls.cn.textContent = b.name || '未命名物种';
+        dEls.en.textContent = b.nameEn || '';
+        dEls.en.style.display = b.nameEn ? '' : 'none';
+        dEls.latin.textContent = b.latin || '';
+        dEls.latin.style.display = b.latin ? '' : 'none';
+
+        if(b.photo){
+          dEls.img.src = b.photo;
+          dEls.img.alt = b.name || '鸟类照片';
+          dEls.media.style.display = '';
+        } else {
+          dEls.media.style.display = 'none';
+        }
+
+        dEls.tax.replaceChildren();
+        [b.order, b.family].filter(Boolean).forEach(function(t){
+          var chip = document.createElement('span');
+          chip.className = 'bd-chip';
+          chip.textContent = t;
+          dEls.tax.appendChild(chip);
+        });
+
+        dEls.meta.replaceChildren();
+        [
+          ['观察日期', b.date || '—'],
+          ['观察地点', b.location || '—']
+        ].forEach(function(pair){
+          var dt = document.createElement('dt');
+          dt.textContent = pair[0];
+          var dd = document.createElement('dd');
+          dd.textContent = pair[1];
+          dEls.meta.append(dt, dd);
+        });
+
+        dEls.note.textContent = b.note || '';
+        dEls.note.style.display = b.note ? '' : 'none';
+      }
+
+      function openDetail(list, idx){
+        var dlg = ensureDialog();
+        viewList = list;
+        if(!dlg.open) dlg.showModal();
+        showDetail(idx);
+        if(dEls && dEls.closeBtn) dEls.closeBtn.focus({ preventScroll: true });
+      }
+
+      function render(){
+        el.replaceChildren();
+        if(!records.length){
+          var empty = document.createElement('div');
+          empty.className = 'pm-empty';
+          empty.textContent = '还没有观鸟记录，可在 platform-data/birding_' + album.id + '.json 中添加。';
+          el.appendChild(empty);
+          return;
+        }
+
+        var families = [];
+        records.forEach(function(r){
+          if(r.family && families.indexOf(r.family) === -1) families.push(r.family);
+        });
+
+        var filtered = records.filter(function(r){
+          return activeFamily === 'all' || r.family === activeFamily;
+        });
+
+        var bar = document.createElement('div');
+        bar.className = 'bd-bar';
+        var filters = document.createElement('div');
+        filters.className = 'bd-filters';
+
+        [{ key: 'all', label: '全部' }].concat(families.map(function(f){ return { key: f, label: f }; })).forEach(function(tab){
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = tab.label;
+          if(activeFamily === tab.key) btn.classList.add('on');
+          btn.addEventListener('click', function(){ activeFamily = tab.key; render(); });
+          filters.appendChild(btn);
+        });
+
+        var summary = document.createElement('span');
+        summary.className = 'bd-summary';
+        summary.textContent = '共 ' + records.length + ' 条观察 · ' + uniqueSpeciesCount(records) + ' 种';
+        bar.append(filters, summary);
+        el.appendChild(bar);
+
+        var grid = document.createElement('div');
+        grid.className = 'bd-grid';
+
+        filtered.forEach(function(b, idx){
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'bd-card';
+          card.setAttribute('aria-label', '查看观鸟记录：' + (b.name || '未命名'));
+
+          var thumb = document.createElement('span');
+          thumb.className = 'bd-thumb';
+          if(b.photo){
+            var img = document.createElement('img');
+            img.src = b.photo;
+            img.alt = b.name || '观鸟照片';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            thumb.appendChild(img);
+          } else {
+            var ph = document.createElement('span');
+            ph.className = 'bd-thumb-empty';
+            ph.textContent = (b.name || '鸟').slice(0, 1);
+            thumb.appendChild(ph);
+          }
+
+          var body = document.createElement('span');
+          body.className = 'bd-body';
+
+          var names = document.createElement('span');
+          names.className = 'bd-names';
+          var cn = document.createElement('span');
+          cn.className = 'bd-cn';
+          cn.textContent = b.name || '待补充物种名';
+          names.appendChild(cn);
+          if(b.nameEn){
+            var en = document.createElement('span');
+            en.className = 'bd-en';
+            en.textContent = b.nameEn;
+            names.appendChild(en);
+          }
+          if(b.latin){
+            var latin = document.createElement('span');
+            latin.className = 'bd-latin';
+            latin.textContent = b.latin;
+            names.appendChild(latin);
+          }
+          body.appendChild(names);
+
+          if(b.order || b.family){
+            var tax = document.createElement('span');
+            tax.className = 'bd-tax';
+            [b.order, b.family].filter(Boolean).forEach(function(t){
+              var chip = document.createElement('span');
+              chip.className = 'bd-chip';
+              chip.textContent = t;
+              tax.appendChild(chip);
+            });
+            body.appendChild(tax);
+          }
+
+          if(b.note){
+            var note = document.createElement('span');
+            note.className = 'bd-note';
+            note.textContent = b.note;
+            body.appendChild(note);
+          }
+
+          var foot = document.createElement('span');
+          foot.className = 'bd-foot';
+          var dSpan = document.createElement('span');
+          dSpan.textContent = b.date || '';
+          var lSpan = document.createElement('span');
+          lSpan.textContent = b.location || '';
+          foot.append(dSpan, lSpan);
+          body.appendChild(foot);
+
+          card.append(thumb, body);
+          card.addEventListener('click', function(){ openDetail(filtered, idx); });
+          grid.appendChild(card);
+        });
+
+        el.appendChild(grid);
+      }
+
+      el.innerHTML = '<div class="pm-empty">观鸟名录加载中…</div>';
+      fetch('platform-data/birding_' + album.id + '.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .catch(function(){ return null; })
+        .then(function(data){
+          records = (data && Array.isArray(data.records)) ? data.records : [];
+          render();
+        });
     }
   };
 })();
