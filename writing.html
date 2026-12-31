@@ -38,6 +38,8 @@
 .poem-meta{ font-family:var(--font-mono); font-size:0.72rem; color:var(--steel); margin-bottom:14px; }
 .poem-title{ font-family:var(--font-display); font-weight:500; font-size:clamp(1.8rem,4.6vw,2.6rem); line-height:1.18; margin-bottom:24px; }
 .article-content{ white-space:pre-line; font-size:1.02rem; line-height:1.9; color:var(--charcoal); }
+.article-figure{ margin-top:32px; }
+.article-figure img{ max-width:min(100%, 540px); height:auto; border:1px solid var(--paper-2); border-radius:var(--r-none, 0px); }
 </style>
 </head>
 <body>
@@ -137,12 +139,19 @@
         '<div class="empty-state">没找到这篇文章。</div>';
       return;
     }
+    var imgs = [];
+    if(w.image) imgs.push(w.image);
+    if(Array.isArray(w.images)) imgs = imgs.concat(w.images);
+    var imgHtml = imgs.map(function(src){
+      return '<figure class="article-figure"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(w.title || '附稿') + '" loading="lazy"></figure>';
+    }).join('');
     detailEl.innerHTML =
       '<a class="back-link" href="writing.html">← 返回文章列表</a>' +
       '<div class="poem-meta">' + escapeHtml(w.date) + (w.tag ? ' · ' + escapeHtml(w.tag) : '') + '</div>' +
       '<div class="poem-title">' + escapeHtml(w.title) + '</div>' +
       '<hr class="ui-rule">' +
-      '<div class="article-content">' + escapeHtml(w.content) + '</div>';
+      '<div class="article-content">' + escapeHtml(w.content) + '</div>' +
+      imgHtml;
   }
   var params = new URLSearchParams(window.location.search);
   var wantId = params.get('id');
